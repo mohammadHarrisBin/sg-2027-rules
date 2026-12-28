@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SG 2027: what changes for you</title>
+  <meta name="description" content="Singapore work rules that change in 2027, sorted by date. CPF rates, Employment Pass and S Pass salaries, childcare leave, Progressive Wages and more. Each fact links to the official source.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c21f31'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3E27%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sg2027-theme");
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#changes">Skip to the list of changes</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="SG 2027, back to top">
+        <span class="brand-mark" aria-hidden="true">27</span>
+        <span class="brand-text">SG 2027</span>
+      </a>
+      <div class="topbar-right">
+        <span class="checked">Checked 28 Dec 2026</span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">Singapore · 2027 rule changes</p>
+      <h1>What changes for you in <span class="mark">2027</span>.</h1>
+      <p class="lede">New CPF rates, higher pass salaries, childcare leave and more. One page, sorted by date. Every fact links to the official source.</p>
+      <p class="hero-meta">
+        <span>10 changes</span>
+        <span class="hide-sm">10 official sources</span>
+        <span>Checked 28 Dec 2026</span>
+      </p>
+    </section>
+
+    <section class="wrap controls-wrap" aria-label="Search and filters">
+      <div class="controls">
+        <label class="search">
+          <span class="sr-only">Search changes</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search: CPF, S Pass, leave…" autocomplete="off" spellcheck="false">
+        </label>
+
+        <div class="control-block">
+          <span class="control-label" id="chips-label">Who are you?</span>
+          <div id="audience-chips" class="chip-row" role="group" aria-labelledby="chips-label"></div>
+        </div>
+
+        <div class="control-block">
+          <span class="control-label" id="date-label">When?</span>
+          <div id="date-strip" class="segments" role="group" aria-labelledby="date-label"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap calc-wrap" id="cpf" aria-labelledby="cpf-title">
+      <div class="card calc">
+        <div class="calc-head">
+          <p class="eyebrow">CPF calculator</p>
+          <h2 id="cpf-title">Your CPF: 2026 vs 2027</h2>
+          <p class="muted">Pick an age band and a monthly wage. See the dollar difference.</p>
+        </div>
+        <div class="calc-body">
+          <div class="calc-inputs">
+            <label class="field">
+              <span>Age band</span>
+              <select id="cpf-age"></select>
+            </label>
+            <label class="field">
+              <span>Monthly wage (S$)</span>
+              <span class="money">
+                <span aria-hidden="true">$</span>
+                <input id="cpf-wage" type="number" inputmode="numeric" min="0" max="99999" step="50" value="3000">
+              </span>
+            </label>
+            <p id="cpf-msg" class="calc-msg" role="status" hidden></p>
+          </div>
+          <div class="calc-results">
+            <table class="calc-table" id="cpf-table">
+              <thead>
+                <tr>
+                  <th scope="col">Monthly CPF</th>
+                  <th scope="col">2026</th>
+                  <th scope="col">2027</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p id="cpf-summary" class="calc-summary" aria-live="polite"></p>
+            <p class="calc-note">Rates for monthly wages above $750, for Singapore Citizens and PRs from their third year. CPF is calculated on up to $8,000 of monthly wage. Figures show the straight percentage of wage; CPF rounds the total to the nearest dollar. <a href="https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates" target="_blank" rel="noopener noreferrer">CPF Board</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap list-wrap" id="changes" aria-labelledby="changes-title">
+      <div class="list-head">
+        <h2 id="changes-title">The changes, by date</h2>
+        <div class="list-meta">
+          <span id="result-count" class="result-count" aria-live="polite"></span>
+          <button id="clear-filters" class="link-btn" type="button" hidden>Clear filters</button>
+        </div>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty card" hidden>
+        <p class="empty-title">No changes match these filters.</p>
+        <p class="muted">Try another search, or clear the filters to see all 10 changes.</p>
+        <button id="empty-clear" class="btn" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <section class="wrap sources-wrap" aria-labelledby="sources-title">
+      <details class="sources card">
+        <summary>
+          <span>
+            <span class="eyebrow" id="sources-title">How this was checked</span>
+            <span class="sources-summary">10 official sources, read on 28 December 2026</span>
+          </span>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="sources-body">
+          <p>Each entry was checked against the official page linked on its card. Where a figure is not yet final, the card says <strong>Expected</strong>. This page is general information, not legal or financial advice. Check the official source before you act.</p>
+          <ul id="source-list" class="source-list"></ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-title">SG 2027: what changes for you</p>
+        <p class="muted footer-note">Data checked 28 December 2026. General information only, not legal or financial advice.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#changes">Changes</a>
+        <a href="#cpf">CPF calculator</a>
+        <a href="https://github.com/mohammadHarrisBin/sg-2027-rules" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/mohammadHarrisBin/sg-2027-rules/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
