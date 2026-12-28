@@ -2,7 +2,7 @@
 
 **Live page: [https://mohammadharrisbin.github.io/sg-2027-rules/](https://mohammadharrisbin.github.io/sg-2027-rules/)**
 
-![SG 2027: what changes for you](screenshots/banner.webp)
+![SG 2027: what changes for you](screenshots/banner.png)
 
 One small static page for the Singapore work rules that change in 2027. Every change has a date, a plain-English summary, who it affects, old and new values, a **Confirmed date** or **Expected** tag, and a link to the official source.
 
@@ -38,9 +38,9 @@ All screenshots were taken from the running app in Chromium.
 
 | Desktop | Mobile |
 | --- | --- |
-| ![Desktop view](screenshots/desktop.webp) | ![Mobile view](screenshots/mobile.webp) |
+| ![Desktop view](screenshots/desktop.png) | ![Mobile view](screenshots/mobile.png) |
 
-Banner (1280 × 640): [`screenshots/banner.webp`](screenshots/banner.webp)
+Banner (1280 × 640): [`screenshots/banner.png`](screenshots/banner.png)
 
 ## How the data was checked
 
